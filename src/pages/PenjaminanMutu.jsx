@@ -8,6 +8,7 @@ import SmartLink from '../components/ui/SmartLink.jsx'
 import {
   ExternalLink,
   Lock,
+  LogIn,
   ChevronDown,
   FileText,
   FileDown,
@@ -387,15 +388,23 @@ function DocDrawer({ doc, onClose }) {
             </div>
             <div>
               <dl className="pd-meta">
-                <div><dt>Keterangan</dt><dd>{doc.keterangan}</dd></div>
-                <div><dt>Nomor SK</dt><dd>{doc.nomor}</dd></div>
-                <div><dt>Masa berlaku</dt><dd>{doc.berlaku}</dd></div>
-                <div><dt>Peringkat</dt><dd>{doc.peringkat}</dd></div>
-                <div><dt>Status</dt><dd>{doc.status}</dd></div>
-                <div><dt>Akses</dt><dd>{doc.akses}</dd></div>
+                {doc.meta ? (
+                  doc.meta.map(([label, value]) => (
+                    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                  ))
+                ) : (
+                  <>
+                    <div><dt>Keterangan</dt><dd>{doc.keterangan}</dd></div>
+                    <div><dt>Nomor SK</dt><dd>{doc.nomor}</dd></div>
+                    <div><dt>Masa berlaku</dt><dd>{doc.berlaku}</dd></div>
+                    <div><dt>Peringkat</dt><dd>{doc.peringkat}</dd></div>
+                    <div><dt>Status</dt><dd>{doc.status}</dd></div>
+                    <div><dt>Akses</dt><dd>{doc.akses}</dd></div>
+                  </>
+                )}
               </dl>
               <div className="pd-sec">
-                <h4>Riwayat sertifikat</h4>
+                <h4>{doc.riwayatTitle || 'Riwayat sertifikat'}</h4>
                 <ul className="clean">
                   {riwayat.map((r, i) => (
                     <li key={i} className="pd-row pd-versi">
@@ -420,9 +429,169 @@ function DocDrawer({ doc, onClose }) {
   )
 }
 
+function LoginPopup({ onClose }) {
+  const closeRef = useRef(null)
+  const [nim, setNim] = useState('')
+  const [password, setPassword] = useState('')
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [onClose])
+
+  return (
+    <div className="pop-root">
+      <div className="pop-backdrop" onClick={onClose} />
+      <aside className="pop" role="dialog" aria-modal="true" aria-label="Masuk untuk membuka dokumen">
+        <header className="pop-hd">
+          <span className="eyebrow">Akses terbatas</span>
+          <h3>Masuk untuk membuka dokumen</h3>
+          <button
+            ref={closeRef}
+            type="button"
+            className="pop-x"
+            onClick={onClose}
+            aria-label="Tutup panel"
+          >
+            <X size={18} strokeWidth={2} />
+          </button>
+        </header>
+
+        <div className="pop-bd">
+          <div
+            style={{
+              background: '#f1f7f3',
+              borderRadius: '12px',
+              padding: '20px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '12px',
+              textAlign: 'center',
+            }}
+          >
+            <div
+              style={{
+                width: '52px',
+                height: '52px',
+                borderRadius: '14px',
+                background: 'linear-gradient(140deg, #0a6b4f, #064e3b)',
+                display: 'grid',
+                placeItems: 'center',
+              }}
+            >
+              <Lock size={22} color="#f2c230" />
+            </div>
+            <div>
+              <b style={{ fontSize: '16px', color: 'var(--ink)' }}>Dokumen inti SPMI &amp; audit terbatas</b>
+              <p style={{ color: 'var(--muted)', fontSize: '14px', marginTop: '4px' }}>
+                Dokumen ini hanya dapat diakses oleh sivitas, pimpinan, dan asesor yang berwenang.
+              </p>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div>
+              <label
+                htmlFor="pm-login-id"
+                style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '6px' }}
+              >
+                NIP / Username
+              </label>
+              <input
+                id="pm-login-id"
+                type="text"
+                placeholder="Masukkan NIP atau username"
+                value={nim}
+                onChange={(e) => setNim(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: '12px 14px',
+                  border: '1.5px solid var(--line)',
+                  borderRadius: '10px',
+                  fontSize: '15px',
+                  fontFamily: 'inherit',
+                  outline: 'none',
+                }}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="pm-login-pwd"
+                style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '6px' }}
+              >
+                Kata sandi
+              </label>
+              <input
+                id="pm-login-pwd"
+                type="password"
+                placeholder="Masukkan kata sandi"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: '12px 14px',
+                  border: '1.5px solid var(--line)',
+                  borderRadius: '10px',
+                  fontSize: '15px',
+                  fontFamily: 'inherit',
+                  outline: 'none',
+                }}
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-dark"
+            style={{ width: '100%', justifyContent: 'center' }}
+            onClick={() => alert('Fitur login belum tersedia. Hubungi administrator untuk informasi lebih lanjut.')}
+          >
+            <LogIn size={18} />
+            Masuk
+          </button>
+        </div>
+      </aside>
+    </div>
+  )
+}
+
 export default function PenjaminanMutu() {
   const [ppeppDetail, setPpeppDetail] = useState(null)
   const [docDetail, setDocDetail] = useState(null)
+  const [showLogin, setShowLogin] = useState(false)
+
+  const openMutuDoc = (d) => {
+    if (d.locked) {
+      setShowLogin(true)
+      return
+    }
+    setDocDetail({
+      title: d.title,
+      eyebrow: 'BPM · Publik',
+      riwayatTitle: 'Riwayat versi',
+      meta: [
+        ['Unit', 'Badan Penjaminan Mutu (BPM)'],
+        ['Keterangan', d.small],
+        ['Nomor', 'SK [nomor]'],
+        ['Tanggal penetapan', '[tanggal]'],
+        ['Status', 'Berlaku'],
+        ['Akses', 'Publik'],
+      ],
+      riwayat: [
+        { versi: '[v terbaru]', desc: 'Berlaku sejak [tanggal]' },
+        { versi: '[v sebelumnya]', desc: 'Diganti setelah evaluasi dan RTM' },
+      ],
+    })
+  }
 
   const openInstitusiCert = () => {
     setDocDetail({
@@ -461,20 +630,71 @@ export default function PenjaminanMutu() {
     })
   }
 
+  const openArchiveDoc = (label, record, recordsList) => {
+    const list = recordsList || [record]
+    setDocDetail({
+      title: `Sertifikat ${record.jenis} — ${label}`,
+      eyebrow: `${record.lembaga} · Arsip`,
+      keterangan: `${label} · ${record.jenis} (${record.lembaga})`,
+      nomor: 'SK [nomor]',
+      berlaku: `${record.from} – ${record.to}`,
+      peringkat: record.status,
+      status: record.to >= 2026 ? 'Berlaku' : 'Arsip',
+      akses: 'Publik',
+      riwayat: list
+        .slice()
+        .reverse()
+        .map((r) => ({
+          versi: `${r.from}–${r.to}`,
+          desc: `${r.lembaga} · ${r.status}`,
+        })),
+    })
+  }
+
   // === Arsip form state ===
+  const ARCHIVE_GROUPS = [
+    { name: 'Institusi (Perguruan Tinggi)', records: INSTITUSI_AKR },
+    ...PRODI_AKR,
+  ]
+
+  const findArchiveResult = (prodiName, year) => {
+    const group = ARCHIVE_GROUPS.find((p) => p.name === prodiName)
+    if (!group || !year) return null
+    const record = group.records
+      .slice()
+      .reverse()
+      .find((r) => year >= r.from && year <= r.to)
+    if (!record) {
+      return { prodi: group.name, year, notFound: true, records: group.records }
+    }
+    return { prodi: group.name, year, record, records: group.records }
+  }
+
   const [akrProdi, setAkrProdi] = useState(PRODI_AKR[0].name)
   const [akrYear, setAkrYear] = useState(2015)
-  const [akrResult, setAkrResult] = useState(null)
+  const [akrResult, setAkrResult] = useState(() => findArchiveResult(PRODI_AKR[0].name, 2015))
+
+  const handleAkrProdiChange = (nextProdi) => {
+    setAkrProdi(nextProdi)
+    setAkrResult(findArchiveResult(nextProdi, akrYear))
+  }
+
+  const handleAkrYearChange = (val) => {
+    const num = Number(val) || 0
+    setAkrYear(num)
+    if (num >= 1981) {
+      setAkrResult(findArchiveResult(akrProdi, num))
+    } else {
+      setAkrResult(null)
+    }
+  }
 
   function handleAkrSubmit(e) {
     e.preventDefault()
-    const prodi = PRODI_AKR.find((p) => p.name === akrProdi)
-    if (!prodi) return
-    const record = prodi.records.find((r) => akrYear >= r.from && akrYear < r.to)
-    if (!record) {
-      setAkrResult({ prodi: prodi.name, year: akrYear, notFound: true })
-    } else {
-      setAkrResult({ prodi: prodi.name, year: akrYear, record })
+    const res = findArchiveResult(akrProdi, akrYear)
+    setAkrResult(res)
+    if (res && !res.notFound) {
+      openArchiveDoc(res.prodi, res.record, res.records)
     }
   }
 
@@ -592,20 +812,38 @@ export default function PenjaminanMutu() {
                   <small style={{ color: '#4A5E55' }}>{d.small}</small>
                 </div>
                 {d.locked ? (
-                  <SmartLink
-                    to="#"
+                  <button
+                    type="button"
+                    onClick={() => openMutuDoc(d)}
                     className="lock inline-flex items-center gap-1 text-muted text-sm font-bold"
-                    ariaLabel={`${d.label} (perlu masuk)`}
+                    aria-label={`${d.label} (perlu masuk)`}
+                    style={{
+                      background: 'transparent',
+                      border: 0,
+                      padding: 0,
+                      cursor: 'pointer',
+                      font: 'inherit',
+                      color: 'var(--red-ink)',
+                    }}
                   >
                     <Lock style={{ width: 14, height: 14 }} aria-hidden="true" /> {d.label}
-                  </SmartLink>
+                  </button>
                 ) : (
-                  <SmartLink
-                    to="#"
+                  <button
+                    type="button"
+                    onClick={() => openMutuDoc(d)}
                     className="text-em-700 text-sm font-bold"
+                    style={{
+                      background: 'transparent',
+                      border: 0,
+                      padding: 0,
+                      cursor: 'pointer',
+                      font: 'inherit',
+                      color: '#0a6b4f',
+                    }}
                   >
                     {d.label}
-                  </SmartLink>
+                  </button>
                 )}
               </li>
             ))}
@@ -769,7 +1007,7 @@ export default function PenjaminanMutu() {
                   <select
                     id="akr-p"
                     value={akrProdi}
-                    onChange={(e) => setAkrProdi(e.target.value)}
+                    onChange={(e) => handleAkrProdiChange(e.target.value)}
                     style={{
                       padding: '10px 12px',
                       border: '1px solid #DCE6E0',
@@ -779,7 +1017,7 @@ export default function PenjaminanMutu() {
                       color: '#13231c',
                     }}
                   >
-                    {PRODI_AKR.map((p) => (
+                    {ARCHIVE_GROUPS.map((p) => (
                       <option key={p.name} value={p.name}>
                         {p.name}
                       </option>
@@ -794,10 +1032,10 @@ export default function PenjaminanMutu() {
                   <input
                     id="akr-y"
                     type="number"
-                    min={1985}
-                    max={2026}
-                    value={akrYear}
-                    onChange={(e) => setAkrYear(Number(e.target.value) || 0)}
+                    min={1981}
+                    max={2029}
+                    value={akrYear || ''}
+                    onChange={(e) => handleAkrYearChange(e.target.value)}
                     inputMode="numeric"
                     style={{
                       padding: '10px 12px',
@@ -838,12 +1076,21 @@ export default function PenjaminanMutu() {
                         {akrResult.record.status}
                       </span>
                     </div>
-                    <SmartLink
-                      to="#"
+                    <button
+                      type="button"
+                      onClick={() => openArchiveDoc(akrResult.prodi, akrResult.record, akrResult.records)}
                       className="text-em-800 font-extrabold text-sm inline-flex items-center gap-1"
+                      style={{
+                        background: 'transparent',
+                        border: 0,
+                        padding: 0,
+                        cursor: 'pointer',
+                        font: 'inherit',
+                        color: '#064E3B',
+                      }}
                     >
                       Unduh sertifikat →
-                    </SmartLink>
+                    </button>
                   </>
                 )}
               </div>
@@ -940,12 +1187,21 @@ export default function PenjaminanMutu() {
                             <td style={{ padding: '10px 12px' }}>{r.status}</td>
                             <td style={{ padding: '10px 12px' }}>SK [nomor]</td>
                             <td style={{ padding: '10px 12px' }}>
-                              <SmartLink
-                                to="#"
+                              <button
+                                type="button"
+                                onClick={() => openArchiveDoc('Institusi (Perguruan Tinggi)', r, INSTITUSI_AKR)}
                                 className="text-em-700 font-bold"
+                                style={{
+                                  background: 'transparent',
+                                  border: 0,
+                                  padding: 0,
+                                  cursor: 'pointer',
+                                  font: 'inherit',
+                                  color: '#0a6b4f',
+                                }}
                               >
                                 Lihat →
-                              </SmartLink>
+                              </button>
                             </td>
                           </tr>
                         )
@@ -1041,12 +1297,21 @@ export default function PenjaminanMutu() {
                               <td style={{ padding: '10px 12px' }}>{r.status}</td>
                               <td style={{ padding: '10px 12px' }}>SK [nomor]</td>
                               <td style={{ padding: '10px 12px' }}>
-                                <SmartLink
-                                  to="#"
+                                <button
+                                  type="button"
+                                  onClick={() => openArchiveDoc(`${p.name} (${p.jenjang})`, r, p.records)}
                                   className="text-em-700 font-bold"
+                                  style={{
+                                    background: 'transparent',
+                                    border: 0,
+                                    padding: 0,
+                                    cursor: 'pointer',
+                                    font: 'inherit',
+                                    color: '#0a6b4f',
+                                  }}
                                 >
                                   Lihat →
-                                </SmartLink>
+                                </button>
                               </td>
                             </tr>
                           )
@@ -1102,6 +1367,7 @@ export default function PenjaminanMutu() {
       </section>
       <PpeppDrawer step={ppeppDetail} onClose={() => setPpeppDetail(null)} />
       <DocDrawer doc={docDetail} onClose={() => setDocDetail(null)} />
+      {showLogin && <LoginPopup onClose={() => setShowLogin(false)} />}
     </div>
   )
 }
