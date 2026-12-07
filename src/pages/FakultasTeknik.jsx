@@ -1,10 +1,11 @@
+import { useEffect, useRef, useState } from 'react'
 import PageHero from '../components/layout/PageHero.jsx'
 import Subnav from '../components/layout/Subnav.jsx'
 import Card from '../components/ui/Card.jsx'
 import Pill from '../components/ui/Pill.jsx'
 import PhotoSlot from '../components/ui/PhotoSlot.jsx'
 import Button from '../components/ui/Button.jsx'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, X } from 'lucide-react'
 
 const PRODI_CARDS = [
   { pill: 'Sarjana', title: 'Teknik Sipil (S1)', desc: 'Perencanaan, konstruksi, dan manajemen infrastruktur. Gelar S.T.', to: '/prodi/teknik-sipil' },
@@ -18,12 +19,104 @@ const FASILITAS = [
 ]
 
 const KABAR = [
-  { id: 'berita-kuliah-umum', pill: 'Akademik', title: '[Judul berita fakultas]', excerpt: '[Ringkasan satu kalimat]' },
-  { id: 'berita-hibah', pill: 'Riset', title: '[Judul berita fakultas]', excerpt: '[Ringkasan satu kalimat]' },
-  { id: 'berita-pengabdian', pill: 'Pengabdian', title: '[Judul berita fakultas]', excerpt: '[Ringkasan satu kalimat]' },
+  {
+    id: 'berita-kuliah-umum',
+    pill: 'Akademik',
+    title: '[Judul berita fakultas]',
+    excerpt: '[Ringkasan satu kalimat]',
+    date: '[tanggal]',
+    photoCaption: 'Foto: kegiatan akademik fakultas',
+    body: '[Isi berita akademik fakultas. Uraian kegiatan, narasumber, dan manfaat bagi mahasiswa.]',
+  },
+  {
+    id: 'berita-hibah',
+    pill: 'Riset',
+    title: '[Judul berita fakultas]',
+    excerpt: '[Ringkasan satu kalimat]',
+    date: '[tanggal]',
+    photoCaption: 'Foto: kegiatan riset fakultas',
+    body: '[Isi berita riset fakultas. Judul hibah, tim peneliti, dan mitra kolaborasi.]',
+  },
+  {
+    id: 'berita-pengabdian',
+    pill: 'Pengabdian',
+    title: '[Judul berita fakultas]',
+    excerpt: '[Ringkasan satu kalimat]',
+    date: '[tanggal]',
+    photoCaption: 'Foto: kegiatan pengabdian fakultas',
+    body: '[Isi berita pengabdian fakultas. Lokasi, sasaran, dan dampak program bagi masyarakat.]',
+  },
 ]
 
+
+function KabarDrawer({ item, onClose, fakultasLabel }) {
+  const closeRef = useRef(null)
+
+  useEffect(() => {
+    if (!item) return
+    closeRef.current?.focus()
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [item, onClose])
+
+  if (!item) return null
+
+  return (
+    <>
+      <div className="pd-backdrop" onClick={onClose} aria-hidden="true" />
+      <div className="pd" role="dialog" aria-modal="true" aria-label={item.title}>
+        <div className="pd-head">
+          <span className="eyebrow" style={{ color: '#f2c230' }}>
+            Kabar fakultas · {fakultasLabel}
+          </span>
+          <h3>{item.title}</h3>
+          <button
+            ref={closeRef}
+            type="button"
+            className="pd-close"
+            onClick={onClose}
+            aria-label="Tutup kabar"
+          >
+            <X size={18} strokeWidth={2.2} />
+          </button>
+        </div>
+        <div className="pd-body">
+          <PhotoSlot
+            caption={item.photoCaption || 'Foto: kegiatan fakultas'}
+            aria-label={item.photoCaption || 'Foto: kegiatan fakultas'}
+            style={{ height: '210px' }}
+          />
+          <dl className="pd-meta">
+            <div>
+              <dt>Kategori</dt>
+              <dd>{item.pill}</dd>
+            </div>
+            <div>
+              <dt>Tanggal</dt>
+              <dd>{item.date || '[tanggal]'}</dd>
+            </div>
+          </dl>
+          <p className="pd-bio">{item.excerpt}</p>
+          <p className="pd-bio" style={{ marginTop: '10px' }}>
+            {item.body ||
+              '[Isi berita fakultas. Ringkasan kegiatan, pihak yang terlibat, dan dampak bagi sivitas atau masyarakat.]'}
+          </p>
+        </div>
+      </div>
+    </>
+  )
+}
+
 export default function FakultasTeknik() {
+  const [kabarDetail, setKabarDetail] = useState(null)
+
   return (
     <div className="page animate-fade">
       <PageHero
@@ -140,18 +233,37 @@ export default function FakultasTeknik() {
               <h2>Berita terbaru</h2>
             </div>
           </div>
-          <div className="grid g3">
+                    <div className="grid g3">
             {KABAR.map((k) => (
-              <Card key={k.id} to="#">
+              <button
+                key={k.id}
+                type="button"
+                className="card"
+                style={{
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                  width: '100%',
+                  border: '1px solid var(--line)',
+                  background: '#fff',
+                }}
+                onClick={() => setKabarDetail(k)}
+                aria-haspopup="dialog"
+              >
                 <Pill>{k.pill}</Pill>
                 <h3>{k.title}</h3>
                 <p>{k.excerpt}</p>
                 <span className="more">Selengkapnya →</span>
-              </Card>
+              </button>
             ))}
           </div>
         </div>
       </section>
+      <KabarDrawer
+        item={kabarDetail}
+        onClose={() => setKabarDetail(null)}
+        fakultasLabel="Teknik"
+      />
     </div>
   )
 }
+
