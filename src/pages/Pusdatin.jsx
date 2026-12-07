@@ -1,11 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import PageHero from '../components/layout/PageHero.jsx'
 import Subnav from '../components/layout/Subnav.jsx'
 import Card from '../components/ui/Card.jsx'
 import Pill from '../components/ui/Pill.jsx'
 import Button from '../components/ui/Button.jsx'
-import SmartLink from '../components/ui/SmartLink.jsx'
-import { ExternalLink, Lock } from 'lucide-react'
+import { ExternalLink, FileDown, Lock, LogIn, X } from 'lucide-react'
 
 const DOC_ROWS = [
   { id: 'doc:statuta-universitas-islam-al-azhar', kind: 'peraturan', title: 'Statuta Universitas Islam Al-Azhar', sub: 'Yayasan · SK [nomor] · v3.0', jenis: 'Peraturan', aksesLabel: 'Lihat →' },
@@ -42,9 +41,244 @@ const DATA_CARDS = [
   { id: 'data-permintaan', pill: 'Layanan', title: 'Permintaan data', desc: 'Ajukan permintaan data untuk riset atau keperluan resmi.', to: '#' },
 ]
 
+function DocDrawer({ doc, onClose }) {
+  const closeRef = useRef(null)
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!doc) return
+    closeRef.current?.focus()
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [doc, onClose])
+
+  if (!doc) return null
+
+  const salinTautan = () => {
+    try {
+      navigator.clipboard.writeText(window.location.href)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {}
+  }
+
+  return (
+    <>
+      <div className="pd-backdrop" onClick={onClose} aria-hidden="true" />
+      <div className="pd pd--wide" role="dialog" aria-modal="true" aria-label={doc.title}>
+        <div className="pd-head">
+          <span className="eyebrow" style={{ color: '#f2c230' }}>
+            Pusdatin · Publik
+          </span>
+          <h3>{doc.title}</h3>
+          <button ref={closeRef} type="button" className="pd-close" onClick={onClose} aria-label="Tutup dokumen">
+            <X size={18} strokeWidth={2.2} />
+          </button>
+        </div>
+        <div className="pd-body">
+          <div className="pd-doc-grid">
+            <div className="pd-doc">
+              <img src="/logo.png" alt="Logo UNIZAR" />
+              <b>{doc.title}</b>
+              <div className="pd-doc-lines" aria-hidden="true">
+                <span style={{ width: '88%' }} />
+                <span style={{ width: '72%' }} />
+                <span style={{ width: '80%' }} />
+                <span style={{ width: '62%' }} />
+              </div>
+              <small>Pratinjau dokumen</small>
+            </div>
+            <div>
+              <dl className="pd-meta">
+                <div><dt>Jenis</dt><dd>{doc.jenis}</dd></div>
+                <div><dt>Keterangan</dt><dd>{doc.sub}</dd></div>
+                <div><dt>Nomor</dt><dd>SK [nomor]</dd></div>
+                <div><dt>Tanggal penetapan</dt><dd>[tanggal]</dd></div>
+                <div><dt>Status</dt><dd>Berlaku</dd></div>
+                <div><dt>Akses</dt><dd>Publik</dd></div>
+              </dl>
+              <div className="pd-sec">
+                <h4>Riwayat versi</h4>
+                <ul className="clean">
+                  <li className="pd-row pd-versi">
+                    <b>[v terbaru]</b> Berlaku sejak [tanggal]
+                  </li>
+                  <li className="pd-row pd-versi">
+                    <b>[v sebelumnya]</b> Diganti setelah evaluasi dan RTM
+                  </li>
+                </ul>
+              </div>
+              <div className="btn-row">
+                <Button variant="dark" asButton onClick={() => {}}>
+                  <FileDown size={17} strokeWidth={1.9} /> Unduh PDF
+                </Button>
+                <Button variant="line" asButton onClick={salinTautan}>
+                  {copied ? 'Tautan disalin ✓' : 'Salin tautan'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+function LoginPopup({ onClose }) {
+  const closeRef = useRef(null)
+  const [nim, setNim] = useState('')
+  const [password, setPassword] = useState('')
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [onClose])
+
+  return (
+    <div className="pop-root">
+      <div className="pop-backdrop" onClick={onClose} />
+      <aside className="pop" role="dialog" aria-modal="true" aria-label="Masuk untuk membuka dokumen">
+        <header className="pop-hd">
+          <span className="eyebrow">Akses terbatas</span>
+          <h3>Masuk untuk membuka dokumen</h3>
+          <button
+            ref={closeRef}
+            type="button"
+            className="pop-x"
+            onClick={onClose}
+            aria-label="Tutup panel"
+          >
+            <X size={18} strokeWidth={2} />
+          </button>
+        </header>
+
+        <div className="pop-bd">
+          <div
+            style={{
+              background: '#f1f7f3',
+              borderRadius: '12px',
+              padding: '20px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '12px',
+              textAlign: 'center',
+            }}
+          >
+            <div
+              style={{
+                width: '52px',
+                height: '52px',
+                borderRadius: '14px',
+                background: 'linear-gradient(140deg, #0a6b4f, #064e3b)',
+                display: 'grid',
+                placeItems: 'center',
+              }}
+            >
+              <Lock size={22} color="#f2c230" />
+            </div>
+            <div>
+              <b style={{ fontSize: '16px', color: 'var(--ink)' }}>Dokumen terbatas</b>
+              <p style={{ color: 'var(--muted)', fontSize: '14px', marginTop: '4px' }}>
+                Dokumen ini hanya dapat diakses oleh sivitas, pimpinan, dan asesor yang berwenang.
+              </p>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div>
+              <label
+                htmlFor="pd-login-id"
+                style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '6px' }}
+              >
+                NIP / Username
+              </label>
+              <input
+                id="pd-login-id"
+                type="text"
+                placeholder="Masukkan NIP atau username"
+                value={nim}
+                onChange={(e) => setNim(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: '12px 14px',
+                  border: '1.5px solid var(--line)',
+                  borderRadius: '10px',
+                  fontSize: '15px',
+                  fontFamily: 'inherit',
+                  outline: 'none',
+                }}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="pd-login-pwd"
+                style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '6px' }}
+              >
+                Kata sandi
+              </label>
+              <input
+                id="pd-login-pwd"
+                type="password"
+                placeholder="Masukkan kata sandi"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: '12px 14px',
+                  border: '1.5px solid var(--line)',
+                  borderRadius: '10px',
+                  fontSize: '15px',
+                  fontFamily: 'inherit',
+                  outline: 'none',
+                }}
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="btn btn-dark"
+            style={{ width: '100%', justifyContent: 'center' }}
+            onClick={() => alert('Fitur login belum tersedia. Hubungi administrator untuk informasi lebih lanjut.')}
+          >
+            <LogIn size={18} />
+            Masuk
+          </button>
+        </div>
+      </aside>
+    </div>
+  )
+}
+
 export default function Pusdatin() {
   const [query, setQuery] = useState('')
   const [kind, setKind] = useState('all')
+  const [docDetail, setDocDetail] = useState(null)
+  const [showLogin, setShowLogin] = useState(false)
+
+  const openDoc = (d) => {
+    if (d.locked) {
+      setShowLogin(true)
+      return
+    }
+    setDocDetail(d)
+  }
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -131,19 +365,62 @@ export default function Pusdatin() {
                   {filtered.map((d) => (
                     <tr key={d.id}>
                       <td>
-                        <SmartLink to="#" className="card-link">
+                        <button
+                          type="button"
+                          onClick={() => openDoc(d)}
+                          className="card-link"
+                          style={{
+                            background: 'transparent',
+                            border: 0,
+                            padding: 0,
+                            textAlign: 'left',
+                            cursor: 'pointer',
+                            color: 'inherit',
+                            font: 'inherit',
+                          }}
+                        >
                           <b>{d.title}</b>
-                        </SmartLink>
+                        </button>
                         <span className="sub">{d.sub}</span>
                       </td>
                       <td>{d.jenis}</td>
                       <td>
                         {d.locked ? (
-                          <SmartLink to="#" className="lock">
+                          <button
+                            type="button"
+                            className="lock"
+                            onClick={() => openDoc(d)}
+                            style={{
+                              background: 'transparent',
+                              border: 0,
+                              padding: 0,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '6px',
+                              fontWeight: 700,
+                              color: 'var(--red-ink)',
+                              cursor: 'pointer',
+                              font: 'inherit',
+                            }}
+                          >
                             <Lock style={{ width: 14, height: 14 }} aria-hidden="true" /> {d.aksesLabel}
-                          </SmartLink>
+                          </button>
                         ) : (
-                          <SmartLink to="#">{d.aksesLabel}</SmartLink>
+                          <button
+                            type="button"
+                            onClick={() => openDoc(d)}
+                            style={{
+                              background: 'transparent',
+                              border: 0,
+                              padding: 0,
+                              color: '#0a6b4f',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              font: 'inherit',
+                            }}
+                          >
+                            {d.aksesLabel}
+                          </button>
                         )}
                       </td>
                     </tr>
@@ -215,6 +492,8 @@ export default function Pusdatin() {
           </div>
         </div>
       </section>
+      <DocDrawer doc={docDetail} onClose={() => setDocDetail(null)} />
+      {showLogin && <LoginPopup onClose={() => setShowLogin(false)} />}
     </div>
   )
 }

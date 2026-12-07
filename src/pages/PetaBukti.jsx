@@ -84,7 +84,7 @@ const KRITERIA = [
         no: 7,
         text: 'Kecukupan dosen per program studi',
         syaratPerlu: true,
-        bukti: [{ to: '/direktori#dosen', label: 'Dosen & pakar →' }],
+        bukti: [{ to: '/direktori#dosen', label: 'Dosen & tendik →' }],
         status: 'ok',
       },
       {
@@ -109,7 +109,7 @@ const KRITERIA = [
         no: 11,
         text: 'Jabatan akademik dosen tetap',
         syaratPerlu: true,
-        bukti: [{ to: '/direktori#dosen', label: 'Dosen & pakar →' }],
+        bukti: [{ to: '/direktori#dosen', label: 'Dosen & tendik →' }],
         status: 'ok',
       },
       {
