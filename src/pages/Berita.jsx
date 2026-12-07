@@ -1,77 +1,110 @@
 import { useMemo, useState } from 'react'
 import PageHero from '../components/layout/PageHero.jsx'
 import Subnav from '../components/layout/Subnav.jsx'
-import Card from '../components/ui/Card.jsx'
 import Pill from '../components/ui/Pill.jsx'
 import PhotoSlot from '../components/ui/PhotoSlot.jsx'
 import SmartLink from '../components/ui/SmartLink.jsx'
 import { ArrowRight, CalendarDays, Search } from 'lucide-react'
+import StoryDrawer from '../components/home/StoryDrawer.jsx'
+import AgendaDrawer from '../components/home/AgendaDrawer.jsx'
 
 const NEWS = [
   {
     id: 'berita-posyandu',
     cat: 'pengabdian',
     label: 'Pengabdian',
+    pill: 'Pengabdian',
     title: 'Mahasiswa kedokteran dampingi posyandu di tiga desa binaan',
     date: '12 November 2026',
+    dateLabel: '12 November 2026',
     photo: 'Foto: posyandu di desa binaan Lombok Tengah',
+    photoCaption: 'Foto: posyandu di desa binaan Lombok Tengah',
     photoVariant: 'default',
+    excerpt: 'Program berkelanjutan bersama puskesmas setempat, berfokus pada gizi balita dan kesehatan ibu.',
+    penulis: 'Humas UNIZAR',
+    isiNote:
+      '[Isi berita lengkap. Uraikan kegiatan, lokasi desa binaan, jumlah mahasiswa yang terlibat, dan dampak bagi masyarakat.]',
   },
   {
     id: 'berita-hibah',
     cat: 'penelitian',
     label: 'Penelitian',
+    pill: 'Penelitian',
     title: 'Dosen UNIZAR raih hibah riset kolaborasi internasional',
     date: '08 November 2026',
+    dateLabel: '08 November 2026',
     photo: 'Foto: laboratorium biologi',
+    photoCaption: 'Foto: laboratorium biologi',
     photoVariant: 'sky',
+    excerpt: 'Kolaborasi riset lintas negara memperkuat publikasi dan jejaring akademik dosen.',
+    penulis: 'Humas UNIZAR',
+    isiNote:
+      '[Isi berita lengkap. Sebutkan skema hibah, mitra luar negeri, judul riset, dan prodi yang terlibat.]',
   },
   {
     id: 'berita-juara',
     cat: 'prestasi',
     label: 'Prestasi',
+    pill: 'Prestasi',
     title: 'Tim mahasiswa juara kompetisi ilmiah tingkat nasional',
     date: '02 November 2026',
+    dateLabel: '02 November 2026',
     photo: 'Foto: tim debat di panggung',
+    photoCaption: 'Foto: tim debat di panggung',
     photoVariant: 'warm',
+    excerpt: 'Mahasiswa UNIZAR meraih prestasi di ajang kompetisi ilmiah nasional.',
+    penulis: 'Humas UNIZAR',
+    isiNote:
+      '[Isi berita lengkap. Nama kompetisi, peringkat, nama mahasiswa, dan prodi.]',
   },
   {
     id: 'berita-ami',
     cat: 'penjaminan-mutu',
     label: 'Penjaminan Mutu',
+    pill: 'Penjaminan Mutu',
     title: 'BPM gelar Audit Mutu Internal siklus 2026 di seluruh fakultas',
     date: '28 Oktober 2026',
+    dateLabel: '28 Oktober 2026',
     photo: 'Foto: pembukaan audit mutu internal',
+    photoCaption: 'Foto: pembukaan audit mutu internal',
     photoVariant: 'red',
+    excerpt: 'AMI memastikan siklus PPEPP berjalan di unit kerja akademik dan non-akademik.',
+    penulis: 'BPM UNIZAR',
+    isiNote:
+      '[Isi berita lengkap. Jadwal AMI, unit yang diaudit, dan tindak lanjut hasil audit.]',
   },
   {
     id: 'berita-kuliah-umum',
     cat: 'akademik',
     label: 'Akademik',
+    pill: 'Akademik',
     title: 'Kuliah umum kesehatan wisatawan di destinasi super prioritas',
     date: '21 Oktober 2026',
+    dateLabel: '21 Oktober 2026',
     photo: 'Foto: kuliah umum di Aula Rektorat',
+    photoCaption: 'Foto: kuliah umum di Aula Rektorat',
     photoVariant: 'default',
+    excerpt: 'Kuliah umum terbuka membahas kesehatan dan keselamatan wisatawan.',
+    penulis: 'Humas UNIZAR',
+    isiNote:
+      '[Isi berita lengkap. Narasumber, topik, peserta, dan kesimpulan acara.]',
   },
   {
     id: 'berita-expo-umkm',
     cat: 'kemahasiswaan',
     label: 'Kemahasiswaan',
+    pill: 'Kemahasiswaan',
     title: 'Expo UMKM halal mahasiswa FAI dan FEB',
     date: '15 Oktober 2026',
+    dateLabel: '15 Oktober 2026',
     photo: 'Foto: stan UMKM mahasiswa',
-    photoVariant: 'sky',
+    photoCaption: 'Foto: stan UMKM mahasiswa',
+    photoVariant: 'warm',
+    excerpt: 'Mahasiswa menampilkan produk halal dan wirausaha kampus.',
+    penulis: 'Biro Kemahasiswaan',
+    isiNote:
+      '[Isi berita lengkap. Jumlah peserta, produk unggulan, dan dukungan inkubasi.]',
   },
-]
-
-const CAT_CHIPS = [
-  { v: 'all', label: 'Semua' },
-  { v: 'pengabdian', label: 'Pengabdian' },
-  { v: 'penelitian', label: 'Penelitian' },
-  { v: 'prestasi', label: 'Prestasi' },
-  { v: 'penjaminan-mutu', label: 'Penjaminan Mutu' },
-  { v: 'akademik', label: 'Akademik' },
-  { v: 'kemahasiswaan', label: 'Kemahasiswaan' },
 ]
 
 const AGENDA = [
@@ -81,6 +114,18 @@ const AGENDA = [
     month: 'NOV',
     title: 'Kuliah umum: Kesehatan wisatawan di destinasi super prioritas',
     meta: 'Aula Rektorat · 09.00–12.00 WITA · terbuka untuk umum',
+    tanggal: '20 November 2026',
+    fotoCaption: 'Foto: kuliah umum di Aula Rektorat',
+    penyelenggara: 'Fakultas Kedokteran & Biro Humas',
+    deskripsiNote:
+      '[Deskripsi agenda. Tujuan acara, narasumber, dan target peserta.]',
+    susunan: [
+      '08.30 Registrasi peserta',
+      '09.00 Pembukaan',
+      '09.20 Materi utama',
+      '11.00 Diskusi & tanya jawab',
+      '12.00 Penutup',
+    ],
   },
   {
     id: 'agenda-expo',
@@ -88,6 +133,17 @@ const AGENDA = [
     month: 'NOV',
     title: 'Expo UMKM halal mahasiswa FAI & FEB',
     meta: 'Halaman kampus · 08.00–16.00 WITA',
+    tanggal: '28 November 2026',
+    fotoCaption: 'Foto: expo UMKM di halaman kampus',
+    penyelenggara: 'Biro Kemahasiswaan',
+    deskripsiNote:
+      '[Deskripsi agenda. Rangkaian expo, stand peserta, dan jadwal hiburan.]',
+    susunan: [
+      '08.00 Buka stand',
+      '09.00 Sambutan pimpinan',
+      '10.00–15.00 Expo & demo produk',
+      '15.30 Penutupan',
+    ],
   },
   {
     id: 'agenda-wisuda',
@@ -95,15 +151,29 @@ const AGENDA = [
     month: 'DES',
     title: 'Wisuda Periode II 2026',
     meta: 'Gedung Serbaguna · siaran langsung di kanal YouTube UNIZAR',
+    tanggal: '05 Desember 2026',
+    fotoCaption: 'Foto: prosesi wisuda',
+    penyelenggara: 'Biro Akademik',
+    deskripsiNote:
+      '[Deskripsi agenda. Sesi wisuda, protokol undangan, dan siaran langsung.]',
+    susunan: [
+      '07.30 Registrasi wisudawan',
+      '09.00 Prosesi wisuda',
+      '11.30 Foto bersama',
+      '12.30 Selesai',
+    ],
   },
 ]
 
-const CHIPS_STYLE = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: '8px',
-  marginBottom: '18px',
-}
+const CATEGORIES = [
+  { v: 'all', label: 'Semua' },
+  { v: 'pengabdian', label: 'Pengabdian' },
+  { v: 'penelitian', label: 'Penelitian' },
+  { v: 'prestasi', label: 'Prestasi' },
+  { v: 'penjaminan-mutu', label: 'Penjaminan Mutu' },
+  { v: 'akademik', label: 'Akademik' },
+  { v: 'kemahasiswaan', label: 'Kemahasiswaan' },
+]
 
 function chipStyle(pressed) {
   return {
@@ -121,12 +191,15 @@ function chipStyle(pressed) {
 export default function Berita() {
   const [cat, setCat] = useState('all')
   const [query, setQuery] = useState('')
+  const [newsDetail, setNewsDetail] = useState(null)
+  const [agendaDetail, setAgendaDetail] = useState(null)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     return NEWS.filter((n) => {
       const matchCat = cat === 'all' || n.cat === cat
-      const matchText = !q || n.title.toLowerCase().includes(q) || n.label.toLowerCase().includes(q)
+      const matchText =
+        !q || n.title.toLowerCase().includes(q) || n.label.toLowerCase().includes(q)
       return matchCat && matchText
     })
   }, [cat, query])
@@ -186,37 +259,47 @@ export default function Berita() {
                     transform: 'translateY(-50%)',
                     width: 16,
                     height: 16,
-                    color: 'var(--muted, #4a5e55)',
+                    color: '#7a8f85',
                     pointerEvents: 'none',
                   }}
                   aria-hidden="true"
                 />
                 <input
                   id="b-q"
+                  type="search"
                   placeholder="Cari judul atau kategori berita"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   style={{
-                    border: '1px solid #dce6e0',
-                    background: '#fff',
-                    borderRadius: '14px',
-                    padding: '11px 14px 11px 34px',
-                    fontSize: '15px',
                     width: '100%',
-                    outline: 'none',
+                    padding: '12px 14px 12px 38px',
+                    border: '1px solid #dce6e0',
+                    borderRadius: '12px',
+                    fontSize: '15px',
+                    background: '#fff',
                   }}
                 />
               </div>
             </div>
 
-            <div className="chips" role="group" aria-label="Kategori berita" style={CHIPS_STYLE}>
-              {CAT_CHIPS.map((c) => (
+            <div
+              className="chips"
+              role="group"
+              aria-label="Kategori berita"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '8px',
+                marginBottom: '18px',
+              }}
+            >
+              {CATEGORIES.map((c) => (
                 <button
                   key={c.v}
                   type="button"
                   aria-pressed={cat === c.v}
-                  style={chipStyle(cat === c.v)}
                   onClick={() => setCat(c.v)}
+                  style={chipStyle(cat === c.v)}
                 >
                   {c.label}
                 </button>
@@ -225,31 +308,42 @@ export default function Berita() {
 
             <div className="grid g3">
               {filtered.map((n) => (
-                <Card
+                <button
                   key={n.id}
-                  to="#"
-                  style={{ padding: 0, overflow: 'hidden' }}
+                  type="button"
+                  className="card"
+                  onClick={() => setNewsDetail(n)}
+                  aria-haspopup="dialog"
+                  style={{
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    width: '100%',
+                    border: '1px solid var(--line)',
+                    background: '#fff',
+                    padding: 0,
+                    overflow: 'hidden',
+                  }}
                 >
                   <PhotoSlot
-                    variant={n.photoVariant}
+                    variant={n.photoVariant || 'default'}
                     caption={n.photo}
                     aria-label={n.photo}
-                    style={{ height: '180px', borderRadius: 0 }}
+                    style={{ height: '160px', borderRadius: 0 }}
                   />
-                  <div className="t" style={{ padding: '18px 20px', display: 'grid', gap: '8px' }}>
+                  <div style={{ padding: '16px 18px' }}>
                     <Pill>{n.label}</Pill>
-                    <h3 style={{ fontSize: '17px', margin: 0 }}>{n.title}</h3>
-                    <small className="muted" style={{ fontSize: '13px' }}>
+                    <h3 style={{ fontSize: '17px', marginTop: '8px' }}>{n.title}</h3>
+                    <small className="muted" style={{ display: 'block', marginTop: '8px' }}>
                       {n.date}
                     </small>
                   </div>
-                </Card>
+                </button>
               ))}
             </div>
 
             {filtered.length === 0 && (
               <p className="muted" style={{ marginTop: '16px' }}>
-                Tidak ada berita yang cocok dengan pencarian Anda.
+                Tidak ada berita pada filter ini.
               </p>
             )}
           </div>
@@ -266,7 +360,7 @@ export default function Berita() {
             </div>
             <div className="btn-row">
               <SmartLink
-                to="#"
+                to="/pendidikan#pendidikan--kalender"
                 className="text-em-700"
                 ariaLabel="Lihat kalender akademik lengkap"
               >
@@ -278,61 +372,60 @@ export default function Berita() {
             </div>
           </div>
 
-          <ul className="clean agenda" style={{ display: 'grid', gap: '12px' }}>
+          <ul className="clean" style={{ display: 'grid', gap: '12px', listStyle: 'none', padding: 0 }}>
             {AGENDA.map((a) => (
-              <li
-                key={a.id}
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '76px minmax(0, 1fr)',
-                  gap: '18px',
-                  alignItems: 'center',
-                  padding: '18px 20px',
-                  border: '1px solid #dce6e0',
-                  borderRadius: '14px',
-                  background: '#fff',
-                }}
-              >
-                <span
-                  className="d"
+              <li key={a.id}>
+                <button
+                  type="button"
+                  onClick={() => setAgendaDetail(a)}
+                  aria-haspopup="dialog"
                   style={{
                     display: 'grid',
-                    placeItems: 'center',
-                    background: '#e3f1ea',
-                    color: '#064e3b',
+                    gridTemplateColumns: '76px minmax(0, 1fr)',
+                    gap: '18px',
+                    alignItems: 'center',
+                    padding: '18px 20px',
+                    border: '1px solid #dce6e0',
                     borderRadius: '14px',
-                    padding: '10px 6px',
-                    fontWeight: 800,
-                    lineHeight: 1.1,
-                    fontSize: '22px',
-                    textAlign: 'center',
+                    background: '#fff',
+                    width: '100%',
+                    textAlign: 'left',
+                    cursor: 'pointer',
                   }}
                 >
-                  {a.day}
-                  <small
+                  <span
+                    className="d"
                     style={{
-                      display: 'block',
-                      fontSize: '11px',
-                      letterSpacing: '0.08em',
+                      display: 'grid',
+                      placeItems: 'center',
+                      background: '#e3f1ea',
                       color: '#064e3b',
-                      marginTop: '2px',
+                      borderRadius: '14px',
+                      padding: '10px 6px',
+                      fontWeight: 800,
+                      lineHeight: 1.1,
+                      fontSize: '22px',
+                      textAlign: 'center',
                     }}
                   >
-                    {a.month}
-                  </small>
-                </span>
-                <div>
-                  <SmartLink to="#" className="no-underline text-ink hover:text-em-700">
-                    <b style={{ fontSize: '16px' }}>{a.title}</b>
-                  </SmartLink>
-                  <div className="muted" style={{ fontSize: '14px', marginTop: '4px' }}>
-                    {a.meta}
-                  </div>
-                  <SmartLink
-                    to="#"
-                    className="text-em-700"
-                    ariaLabel={`Detail agenda ${a.title}`}
-                  >
+                    {a.day}
+                    <small
+                      style={{
+                        display: 'block',
+                        fontSize: '11px',
+                        letterSpacing: '0.08em',
+                        color: '#064e3b',
+                        marginTop: '2px',
+                      }}
+                    >
+                      {a.month}
+                    </small>
+                  </span>
+                  <div>
+                    <b style={{ fontSize: '16px', color: 'var(--ink)' }}>{a.title}</b>
+                    <div className="muted" style={{ fontSize: '14px', marginTop: '4px' }}>
+                      {a.meta}
+                    </div>
                     <span
                       style={{
                         display: 'inline-flex',
@@ -341,18 +434,22 @@ export default function Berita() {
                         marginTop: '8px',
                         fontWeight: 700,
                         fontSize: '13.5px',
+                        color: 'var(--em-700)',
                       }}
                     >
                       Detail agenda
                       <ArrowRight style={{ width: 14, height: 14 }} aria-hidden="true" />
                     </span>
-                  </SmartLink>
-                </div>
+                  </div>
+                </button>
               </li>
             ))}
           </ul>
         </div>
       </section>
+
+      <StoryDrawer story={newsDetail} onClose={() => setNewsDetail(null)} />
+      <AgendaDrawer agenda={agendaDetail} onClose={() => setAgendaDetail(null)} />
     </div>
   )
 }
