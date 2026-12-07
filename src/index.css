@@ -11,7 +11,10 @@
 @layer base {
   :root {
     color-scheme: light;
-    --hdr: 84px;
+    /* Tinggi header sticky: 3px garis + bar menu (60px mobile, 84px desktop) */
+    --hdr: 63px;
+    /* Tinggi utility bar di atas header (ikut sticky) */
+    --util: 38px;
     /* Token warna sebagai CSS var — dipakai inline di komponen via var(--*) */
     --em-50: #f1f7f3;
     --em-100: #e3f1ea;
@@ -30,13 +33,19 @@
     --pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23F2C230%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%271%27%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%2732%27%20height%3D%2732%27/%3E%3Crect%20x%3D%2716%27%20y%3D%2716%27%20width%3D%2732%27%20height%3D%2732%27%20transform%3D%27rotate%2845%2032%2032%29%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M0%2032h9M55%2032h9M32%200v9M32%2055v9%27/%3E%3C/g%3E%3C/svg%3E");
   }
 
+  @media (min-width: 768px) {
+    :root {
+      --hdr: 87px;
+    }
+  }
+
   * {
     box-sizing: border-box;
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 150px;
+    scroll-padding-top: 185px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -105,6 +114,11 @@
   a:hover {
     color: #053b2c;
   }
+  .rail-link:not(.bg-gold),
+  .rail-link:not(.bg-gold):hover,
+  .rail-link:not(.bg-gold) * {
+    color: #fff !important;
+  }
   button {
     font: inherit;
     color: inherit;
@@ -133,6 +147,13 @@
   @media (min-width: 768px) {
     .wrap {
       padding-left: max(82px, env(safe-area-inset-left, 0px));
+    }
+  }
+
+  /* Beranda: konten lebih lebar di layar besar biar info lebih lega */
+  @media (min-width: 1280px) {
+    .page-home .wrap {
+      max-width: 1320px;
     }
   }
 
@@ -297,6 +318,10 @@
     border-radius: 999px;
     max-width: calc(100% - 24px);
   }
+  .ph:not([data-cap])::after,
+  .ph[data-cap=""]::after {
+    display: none;
+  }
   .ph.warm {
     background: linear-gradient(140deg, #8a6a10, #3d2e00);
   }
@@ -408,10 +433,10 @@
     height: 220px;
   }
 
-  /* Subnav — sticky section bar per page */
+  /* Subnav — sticky section bar per page (di bawah utility bar + header) */
   .subnav {
     position: sticky;
-    top: 87px;
+    top: calc(var(--util) + var(--hdr));
     z-index: 30;
     background: #fff;
     border-bottom: 1px solid #dce6e0;
@@ -533,7 +558,8 @@
     border-radius: 16px;
     padding: 18px 22px 22px;
   }
-  .vm-tabs .tabs-l {
+  .vm-tabs .tabs-l,
+  .tabs-l {
     display: inline-flex;
     flex-wrap: wrap;
     gap: 4px;
@@ -543,7 +569,8 @@
     margin-bottom: 18px;
     border-bottom: 0;
   }
-  .vm-tabs .tabs-l button {
+  .vm-tabs .tabs-l button,
+  .tabs-l button {
     border: 1px solid transparent;
     background: transparent;
     padding: 9px 16px;
@@ -555,7 +582,8 @@
     font-size: 14px;
     font-family: inherit;
   }
-  .vm-tabs .tabs-l button[aria-selected="true"] {
+  .vm-tabs .tabs-l button[aria-selected="true"],
+  .tabs-l button[aria-selected="true"] {
     background: #fff;
     color: #13231c;
     border-color: #dce6e0;
@@ -833,12 +861,25 @@
 
   /* Band — colored callout */
   .band {
-    background: #064e3b;
+    background-color: #064e3b;
+    background-image: var(--pattern);
     color: #fff;
-    border-radius: 22px;
-    padding: 36px;
+    border-radius: 20px;
+    padding: 32px 36px;
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .band h2 {
+    color: #fff;
+    font-size: clamp(22px, 2.4vw, 28px);
+  }
+  .band p {
+    color: rgba(255, 255, 255, 0.88);
   }
 
   .note {
@@ -955,25 +996,35 @@
     font-size: 14px;
     background: #fff;
   }
-  .toolbar .chips {
+  .toolbar .chips,
+  .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 8px;
+    align-items: center;
   }
-  .toolbar .chips button {
-    border: 0;
-    background: #f1f7f3;
-    padding: 6px 12px;
+  .toolbar .chips button,
+  .chips button {
+    border: 1px solid #dce6e0;
+    background: #fff;
+    padding: 6px 14px;
     border-radius: 999px;
     font-weight: 700;
-    font-size: 13px;
-    color: #4a5e55;
+    font-size: 13.5px;
+    color: #064e3b;
     cursor: pointer;
     font-family: inherit;
+    transition: all 0.15s ease;
   }
-  .toolbar .chips button[aria-pressed="true"] {
+  .toolbar .chips button:hover,
+  .chips button:hover {
+    background: #f1f7f3;
+  }
+  .toolbar .chips button[aria-pressed="true"],
+  .chips button[aria-pressed="true"] {
     background: #064e3b;
     color: #fff;
+    border-color: #064e3b;
   }
 
   /* Table */
@@ -1020,7 +1071,7 @@
     margin-top: 8px;
   }
   .doc .lock {
-    color: #4a5e55;
+    color: var(--red-ink);
   }
 
   /* Stories */
@@ -1046,26 +1097,179 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  /* Faculty chip */
-  .fac-chip {
+  /* ============================================
+     Belajar di UNIZAR — 2 kartu pintu masuk + popup daftar
+     ============================================ */
+  .acad-cards {
+    @apply grid gap-5;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .acad-card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 18px;
-    border-radius: 14px;
+    gap: 10px;
+    padding: 26px 28px 24px;
+    border-radius: 16px;
     background: #fff;
     border: 1px solid #dce6e0;
     text-decoration: none;
     color: #13231c;
-    min-height: 140px;
+    transition: border-color 0.18s ease, transform 0.18s ease,
+      box-shadow 0.18s ease;
   }
-  .fac-chip:hover {
+  .acad-card:hover {
     border-color: #2f8f6b;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(3, 41, 31, 0.1);
   }
-  .fac-chip .abbr {
-    font-weight: 800;
-    font-size: 22px;
+  .acad-card:focus-visible {
+    outline: 2px solid #0a6b4f;
+    outline-offset: 3px;
+  }
+  .acad-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .acad-ico {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #eaf4ee;
     color: #0a6b4f;
+    display: grid;
+    place-items: center;
+  }
+  .acad-count {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+    color: #dce6e0;
+    letter-spacing: 0.02em;
+    transition: color 0.18s ease;
+  }
+  .acad-card:hover .acad-count {
+    color: #2f8f6b;
+  }
+  .acad-card h3 {
+    font-size: 21px;
+  }
+  .acad-card p {
+    color: #4a5e55;
+    font-size: 14.5px;
+  }
+  .acad-cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: #0a6b4f;
+  }
+  .acad-cta svg {
+    transition: transform 0.18s ease;
+  }
+  .acad-card:hover .acad-cta svg {
+    transform: translateX(4px);
+  }
+
+  /* Popup daftar fakultas/prodi (pola .pop) */
+  .acad-search {
+    position: relative;
+  }
+  .acad-search svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4a5e55;
+    pointer-events: none;
+  }
+  .acad-search input {
+    width: 100%;
+    border: 1px solid #dce6e0;
+    border-radius: 12px;
+    padding: 11px 14px 11px 42px;
+    font: inherit;
+    font-size: 14.5px;
+    background: #f7faf8;
+    color: #13231c;
+  }
+  .acad-search input::placeholder {
+    color: #6b8277;
+  }
+  .acad-search input:focus {
+    outline: none;
+    border-color: #2f8f6b;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(47, 143, 107, 0.12);
+  }
+  .acad-list {
+    display: grid;
+    gap: 10px;
+  }
+  .acad-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid #e3ece7;
+    border-radius: 14px;
+    background: #fff;
+    text-decoration: none;
+    color: #13231c;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .acad-item:hover {
+    border-color: #2f8f6b;
+    background: #f1f7f3;
+  }
+  .acad-item:focus-visible {
+    outline: 2px solid #0a6b4f;
+    outline-offset: 2px;
+  }
+  .acad-abbr {
+    flex-shrink: 0;
+    min-width: 54px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #064e3b;
+    color: #f2c230;
+    font-weight: 800;
+    font-size: 13.5px;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+  .acad-item-main {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .acad-item-main b {
+    font-size: 15px;
+  }
+  .acad-item-main small {
+    color: #4a5e55;
+    font-size: 12.5px;
+  }
+  .acad-arrow {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: #0a6b4f;
+    transition: transform 0.15s ease;
+  }
+  .acad-item:hover .acad-arrow {
+    transform: translateX(3px);
+  }
+  .acad-empty {
+    padding: 26px;
+    text-align: center;
+    color: #4a5e55;
+    font-size: 14.5px;
+    border: 1px dashed #dce6e0;
+    border-radius: 14px;
   }
 
   /* Hero kicker */
@@ -1370,6 +1574,9 @@
       grid-template-columns: 1fr;
     }
     .focus {
+      grid-template-columns: 1fr;
+    }
+    .acad-cards {
       grid-template-columns: 1fr;
     }
   }

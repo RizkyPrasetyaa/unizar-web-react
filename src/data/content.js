@@ -4,6 +4,7 @@ export const FACULTIES = [
   {
     abbr: 'FK',
     name: 'Kedokteran',
+    full: 'Fakultas Kedokteran',
     to: '/fakultas/kedokteran',
     prodi: ['Pendidikan Dokter', 'Profesi Dokter'],
     color: 'default',
@@ -11,51 +12,73 @@ export const FACULTIES = [
   {
     abbr: 'FT',
     name: 'Teknik',
-    to: '/fakultas#ft',
+    full: 'Fakultas Teknik',
+    to: '/fakultas/teknik',
     prodi: ['Teknik Sipil', 'Ilmu Komputer'],
     color: 'sky',
   },
   {
     abbr: 'FH',
     name: 'Hukum',
-    to: '/fakultas#fh',
+    full: 'Fakultas Hukum',
+    to: '/fakultas/hukum',
     prodi: ['Ilmu Hukum'],
     color: 'warm',
   },
   {
     abbr: 'FEB',
     name: 'Ekonomi & Bisnis',
-    to: '/fakultas#feb',
+    full: 'Fakultas Ekonomi & Bisnis',
+    to: '/fakultas/ekonomi-bisnis',
     prodi: ['Akuntansi', 'Ekonomi Pembangunan'],
     color: 'red',
   },
   {
     abbr: 'FP',
     name: 'Pertanian',
-    to: '/fakultas#fp',
+    full: 'Fakultas Pertanian',
+    to: '/fakultas/pertanian',
     prodi: ['Agribisnis', 'Agroekoteknologi'],
     color: 'default',
   },
   {
     abbr: 'FMIPA',
     name: 'MIPA',
-    to: '/fakultas#fmipa',
+    full: 'Fakultas MIPA',
+    to: '/fakultas/mipa',
     prodi: ['Biologi'],
     color: 'sky',
   },
   {
     abbr: 'FAI',
     name: 'Agama Islam',
-    to: '/fakultas#fai',
+    full: 'Fakultas Agama Islam',
+    to: '/fakultas/agama-islam',
     prodi: ['Ekonomi Syariah', 'Manajemen Bisnis Syariah'],
     color: 'warm',
   },
 ]
 
+// Tautan halaman detail per program studi (nama prodi → path).
+export const PRODI_LINKS = {
+  'Pendidikan Dokter': '/prodi/pendidikan-dokter',
+  'Profesi Dokter': '/prodi/profesi-dokter',
+  'Teknik Sipil': '/prodi/teknik-sipil',
+  'Ilmu Komputer': '/prodi/ilmu-komputer',
+  'Ilmu Hukum': '/prodi/ilmu-hukum',
+  'Akuntansi': '/prodi/akuntansi',
+  'Ekonomi Pembangunan': '/prodi/ekonomi-pembangunan',
+  'Agribisnis': '/prodi/agribisnis',
+  'Agroekoteknologi': '/prodi/agroekoteknologi',
+  'Biologi': '/prodi/biologi',
+  'Ekonomi Syariah': '/prodi/ekonomi-syariah',
+  'Manajemen Bisnis Syariah': '/prodi/manajemen-bisnis-syariah',
+}
+
 export const CAMPUS_STATS = [
   { value: '1981', label: 'Berdiri di Mataram', labelEn: 'Founded in Mataram' },
   { value: '7', label: 'Fakultas', labelEn: 'Faculties' },
-  { value: '13', label: 'Program studi', labelEn: 'Study programmes' },
+  { value: '12', label: 'Program studi', labelEn: 'Study programmes' },
 ]
 
 // Tombol aksi per kartu fokus (dipakai footer popup detail):
@@ -163,6 +186,8 @@ export const STORIES = [
     title: 'Mahasiswa kedokteran dampingi posyandu di tiga desa binaan',
     excerpt: 'Program berkelanjutan bersama puskesmas setempat, berfokus pada gizi balita dan kesehatan ibu.',
     dateLabel: '[tanggal]',
+    penulis: 'Humas UNIZAR',
+    isiNote: '[Isi berita: kegiatan, kutipan dosen pendamping dan kepala desa, capaian, dan rencana lanjutan.]',
     to: '/berita#posyandu',
   },
   {
@@ -173,7 +198,10 @@ export const STORIES = [
     photoCaption: 'Foto: laboratorium biologi',
     photoVariant: 'sky',
     title: 'Dosen UNIZAR raih hibah riset kolaborasi internasional',
+    excerpt: 'Dosen Fakultas MIPA memperoleh pendanaan riset bersama universitas mitra di Asia Tenggara.',
     dateLabel: '[tanggal]',
+    penulis: 'Humas UNIZAR',
+    isiNote: '[Isi berita: nama dosen, mitra riset, skema hibah, dan rencana penelitian.]',
     to: '/berita#hibah',
   },
   {
@@ -184,7 +212,10 @@ export const STORIES = [
     photoCaption: 'Foto: tim debat di panggung',
     photoVariant: 'warm',
     title: 'Tim mahasiswa juara kompetisi ilmiah tingkat nasional',
+    excerpt: 'Tim debat mahasiswa UNIZAR keluar sebagai juara pertama pada kompetisi ilmiah nasional.',
     dateLabel: '[tanggal]',
+    penulis: 'Humas UNIZAR',
+    isiNote: '[Isi berita: nama tim, penyelenggara lomba, capaian, dan kategori kompetisi.]',
     to: '/berita#juara',
   },
 ]
@@ -195,6 +226,16 @@ export const AGENDA = [
     month: 'NOV',
     title: 'Kuliah umum: Kesehatan wisatawan di destinasi super prioritas',
     meta: 'Aula Rektorat · 09.00–12.00 WITA · terbuka untuk umum',
+    tanggal: '20 NOV 2026',
+    penyelenggara: '[Unit]',
+    fotoCaption: 'Foto: suasana acara',
+    deskripsiNote: '[Deskripsi acara, narasumber, dan susunan acara.]',
+    susunan: [
+      '[Waktu] Pembukaan',
+      '[Waktu] Sesi utama',
+      '[Waktu] Tanya jawab',
+      '[Waktu] Penutupan',
+    ],
     to: '/berita#agenda-kuliah-umum',
   },
   {
@@ -202,6 +243,16 @@ export const AGENDA = [
     month: 'NOV',
     title: 'Expo UMKM halal mahasiswa FAI & FEB',
     meta: 'Halaman kampus · 08.00–16.00 WITA',
+    tanggal: '28 NOV 2026',
+    penyelenggara: '[Unit]',
+    fotoCaption: 'Foto: suasana expo',
+    deskripsiNote: '[Deskripsi acara, narasumber, dan susunan acara.]',
+    susunan: [
+      '[Waktu] Pembukaan',
+      '[Waktu] Pameran produk mahasiswa',
+      '[Waktu] Talkshow bisnis halal',
+      '[Waktu] Penutupan',
+    ],
     to: '/berita#agenda-expo',
   },
   {
@@ -209,6 +260,16 @@ export const AGENDA = [
     month: 'DES',
     title: 'Wisuda Periode II 2026',
     meta: 'Gedung Serbaguna · siaran langsung di kanal YouTube UNIZAR',
+    tanggal: '05 DES 2026',
+    penyelenggara: '[Unit]',
+    fotoCaption: 'Foto: suasana wisuda',
+    deskripsiNote: '[Deskripsi acara, narasumber, dan susunan acara.]',
+    susunan: [
+      '[Waktu] Prosesi wisudawan',
+      '[Waktu] Sambutan Rektor',
+      '[Waktu] Pengikraran wisudawan',
+      '[Waktu] Penutupan',
+    ],
     to: '/berita#agenda-wisuda',
   },
 ]
@@ -221,10 +282,24 @@ export const AUDIENCES = [
   { label: 'Mitra & industri', labelEn: 'Partner', to: '/kerjasama' },
 ]
 
-export const PARTNERS = Array.from({ length: 6 }, (_, i) => ({
-  label: `[Logo mitra ${i + 1}]`,
-  to: '/kerjasama',
-}))
+export const PARTNERS = Array.from({ length: 6 }, (_, i) => {
+  const negara = ['Malaysia', 'Thailand', 'Mesir', 'Turki', 'Brunei Darussalam', 'Yordania'][i]
+  return {
+    label: `[Logo mitra ${i + 1}]`,
+    nama: `[Universitas mitra, ${negara}]`,
+    kelompok: 'Luar negeri',
+    bidang: i % 3 === 1 ? 'Penelitian' : 'Pendidikan',
+    jenisNaskah: i % 2 === 0 ? 'MoA' : 'MoU',
+    masaBerlaku: '[tanggal]–[tanggal]',
+    statusRealisasi: 'Berjalan',
+    lingkupNote: '[Ruang lingkup kerja sama dan manfaat bagi kedua pihak.]',
+    kegiatan: [
+      'Pertukaran mahasiswa · [tahun] · [jumlah peserta]',
+      '[Kegiatan lain] · [tahun]',
+    ],
+    to: '/kerjasama',
+  }
+})
 
 export const SEARCH_INDEX = [
   { t: 'Penerimaan Mahasiswa Baru 2027', g: 'Pendidikan', to: '/pendidikan#penerimaan' },
