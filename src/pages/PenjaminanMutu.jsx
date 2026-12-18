@@ -18,46 +18,46 @@ const PPEPP_STEPS = [
   {
     letter: 'P',
     label: 'Penetapan',
-    small: 'Jan–Feb · revisi standar',
+    small: 'Revisi standar',
     bg: '#053B2C',
     detail:
-      'Menetapkan dan merevisi standar SPMI berdasarkan evaluasi tahun sebelumnya, regulasi, dan masukan pemangku kepentingan.',
+      'Menetapkan dan merevisi standar SPMI berdasarkan evaluasi tahun sebelumnya, regulasi, dan masukan pemangku kepentingan. Dilaksanakan setiap tahun.',
     kegiatan: ['Revisi dokumen standar', 'Sosialisasi standar baru', 'Penetapan SK standar'],
   },
   {
     letter: 'P',
     label: 'Pelaksanaan',
-    small: 'Mar–Des · seluruh unit',
+    small: 'Seluruh unit',
     bg: '#0A6B4F',
     detail:
-      'Seluruh unit kerja menjalankan kegiatan akademik dan non-akademik sesuai standar yang telah ditetapkan.',
+      'Seluruh unit kerja menjalankan kegiatan akademik dan non-akademik sesuai standar yang telah ditetapkan. Dilaksanakan setiap tahun.',
     kegiatan: ['Implementasi di fakultas & prodi', 'Monitoring rutin', 'Pendampingan unit'],
   },
   {
     letter: 'E',
     label: 'Evaluasi',
-    small: 'Apr & Agu–Sep · monev dan AMI',
+    small: 'Monev dan AMI',
     bg: '#8A6A10',
     detail:
-      'Evaluasi pelaksanaan standar melalui monev internal dan Audit Mutu Internal (AMI) untuk mengukur capaian.',
-    kegiatan: ['Monev tengah tahun', 'AMI', 'Analisis temuan'],
+      'Evaluasi pelaksanaan standar melalui monev internal dan Audit Mutu Internal (AMI) untuk mengukur capaian. Dilaksanakan setiap tahun.',
+    kegiatan: ['Monev', 'AMI', 'Analisis temuan'],
   },
   {
     letter: 'P',
     label: 'Pengendalian',
-    small: 'Okt–Nov · RTM dan RTL',
+    small: 'RTM dan RTL',
     bg: '#8E1B20',
     detail:
-      'Rapat Tinjauan Manajemen (RTM) memutuskan tindakan korektif dan Rencana Tindak Lanjut (RTL) atas temuan evaluasi.',
+      'Rapat Tinjauan Manajemen (RTM) memutuskan tindakan korektif dan Rencana Tindak Lanjut (RTL) atas temuan evaluasi. Dilaksanakan setiap tahun.',
     kegiatan: ['RTM tingkat universitas', 'Penyusunan RTL', 'Penugasan penanggung jawab'],
   },
   {
     letter: 'P',
     label: 'Peningkatan',
-    small: 'Des · standar naik',
+    small: 'Standar naik',
     bg: '#064E3B',
     detail:
-      'Standar dinaikkan berdasarkan hasil pengendalian agar mutu terus meningkat secara berkelanjutan.',
+      'Standar dinaikkan berdasarkan hasil pengendalian agar mutu terus meningkat secara berkelanjutan. Dilaksanakan setiap tahun.',
     kegiatan: ['Rekomendasi peningkatan', 'Target tahun berikutnya', 'Penyusunan kalender mutu baru'],
   },
 ]
@@ -377,8 +377,8 @@ export default function PenjaminanMutu() {
           <div className="sec-h">
             <div>
               <span className="eyebrow">Siklus PPEPP</span>
-              <h2>Kalender mutu 2026</h2>
-              <p>Setiap tahap tercatat waktunya dan hasilnya dapat dilihat.</p>
+              <h2>Kalender mutu</h2>
+              <p>Siklus tahunan PPEPP. Setiap tahap dan hasilnya dapat dilihat.</p>
             </div>
           </div>
 
