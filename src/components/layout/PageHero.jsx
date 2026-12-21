@@ -2,9 +2,10 @@ import PhotoSlot from '../ui/PhotoSlot.jsx'
 import SmartLink from '../ui/SmartLink.jsx'
 
 // PageHero — hero header untuk halaman selain Beranda
+// description tidak ditampilkan; teks rata kiri, rata tengah vertikal dengan foto.
 export default function PageHero({
   title,
-  description,
+  description: _description, // sengaja tidak dirender
   crumbs = [],
   photoCaption = '',
   photoVariant = 'default',
@@ -13,8 +14,13 @@ export default function PageHero({
   return (
     <div className="pagehero">
       <div className="pat" />
-      <div className="wrap">
-        <div>
+      <div
+        className="wrap"
+        style={{
+          alignItems: 'center', // tengah atas–bawah
+        }}
+      >
+        <div style={{ textAlign: 'left' }}>
           {crumbs.length > 0 && (
             <nav className="crumb" aria-label="Breadcrumb">
               {crumbs.map((c, i) => (
@@ -32,8 +38,11 @@ export default function PageHero({
             </nav>
           )}
           <h1>{title}</h1>
-          {description && <p>{description}</p>}
-          {extra && <div className="btn-row" style={{ marginTop: '20px' }}>{extra}</div>}
+          {extra && (
+            <div className="btn-row" style={{ marginTop: '20px' }}>
+              {extra}
+            </div>
+          )}
         </div>
         <PhotoSlot
           variant={photoVariant}

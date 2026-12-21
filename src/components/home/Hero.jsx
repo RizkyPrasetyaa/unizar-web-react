@@ -128,7 +128,6 @@ export default function Hero() {
               {slide.titleBefore}
               <em className="not-italic text-gold">{slide.titleHighlight}</em>
             </h1>
-            <p className="lead text-[#D3EBDF] mt-[18px] max-w-[60ch]">{slide.lead}</p>
             <div className="btn-row mt-7">
               <a href={toHref(slide.primary.to)} className="btn btn-pri">
                 <span>{slide.primary.label}</span>
