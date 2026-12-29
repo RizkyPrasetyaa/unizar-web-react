@@ -84,7 +84,7 @@ export const NAV_RIGHT = [
         { title: 'Penerimaan mahasiswa baru', to: '/pendidikan#penerimaan' },
         { title: 'Kurikulum & pembelajaran', to: '/pendidikan#kurikulum' },
         { title: 'Kalender akademik', to: '/pendidikan#kalender' },
-        { title: 'Akademik & kemahasiswaan', to: '/pendidikan#akademik' },
+        { title: 'Mahasiswa & alumni', to: '/mahasiswa-alumni' },
       ],
       feat: { caption: 'Foto: Fasilitas UNIZAR', to: '/pendidikan' },
     },

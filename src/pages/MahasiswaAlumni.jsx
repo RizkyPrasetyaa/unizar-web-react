@@ -146,6 +146,81 @@ const ALUMNI_STATS = [
 ]
 
 /* ─── LayananGrid — grid kartu layanan ─── */
+const SUASANA = [
+  {
+    pill: "Agenda",
+    title: "Kuliah umum & seminar",
+    desc: "Agenda terbuka untuk umum setiap bulan.",
+    drawer: {
+      eyebrow: "Kehidupan di kampus",
+      title: "Kuliah umum & seminar",
+      fotoCaption: "Foto: kuliah umum di Aula Rektorat",
+      meta: [
+        ["Frekuensi", "Setiap bulan"],
+        ["Peserta", "Terbuka untuk umum"],
+        ["Tempat utama", "Aula Rektorat"],
+      ],
+      note: "[Ruang lingkup: tema rutin, mekanisme pendaftaran, dan tautan siaran ulang.]",
+      listTitle: "Agenda mendatang",
+      list: [
+        "[Tanggal] Kuliah umum — [tema]",
+        "[Tanggal] Seminar nasional — [tema]",
+      ],
+      cta: "Lihat agenda terbuka",
+      cta2: "Riwayat acara",
+    },
+  },
+  {
+    pill: "Pedoman",
+    title: "Integritas akademik",
+    desc: "Pemeriksaan kemiripan karya ilmiah dan pedoman antiplagiarisme.",
+    drawer: {
+      eyebrow: "Tata kelola & budaya",
+      title: "Pedoman integritas akademik",
+      fotoCaption: "Foto: suasana seminar integritas",
+      meta: [
+        ["Naungan unit", "Satuan Pengawasan Internal"],
+        ["Siklus", "Tahunan"],
+        ["Terakhir diperbarui", "[tanggal]"],
+      ],
+      note: "[Ruang lingkup pedoman: etika publikasi, pemeriksaan kemiripan, dan sanksi.]",
+      listTitle: "Mekanisme penegakan",
+      list: [
+        "Pemeriksaan kemiripan karya ilmiah",
+        "Proses etika publikasi ilmiah",
+        "Sanksi atas pelanggaran integritas",
+      ],
+      cta: "Lihat dokumen",
+      cta2: "Laporkan pelanggaran",
+    },
+  },
+  {
+    pill: "Komunitas",
+    title: "Kelompok studi",
+    desc: "Forum diskusi lintas prodi yang dikelola mahasiswa.",
+    drawer: {
+      eyebrow: "Kehidupan di kampus",
+      title: "Kelompok studi & komunitas",
+      fotoCaption: "Foto: kegiatan kelompok studi",
+      meta: [
+        ["Naungan unit", "[Unit pembina]"],
+        ["Peserta", "Terbuka untuk semua mahasiswa"],
+        ["Jadwal rutin", "[Jadwal]"],
+      ],
+      note: "[Ruang lingkup kelompok studi dan komunitas yang aktif dikelola mahasiswa.]",
+      listTitle: "Kegiatan rutin",
+      list: [
+        "Diskusi bulanan lintas prodi",
+        "Kajian ilmiah bersama dosen pembina",
+        "Proyek kolaborasi mahasiswa",
+      ],
+      cta: "Gabung kelompok studi",
+      cta2: "Lihat jadwal",
+    },
+  },
+]
+
+
 function LayananGrid({ items, onPopup }) {
   return (
     <div className="grid g3">
@@ -559,7 +634,90 @@ function DetailPopup({ data, onClose }) {
 /* ═════════════════════════════════════════════
    Halaman utama Mahasiswa & Alumni
    ═════════════════════════════════════════════ */
+function SuasanaDrawer({ item, onClose }) {
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!item) return;
+    closeRef.current?.focus();
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [item, onClose]);
+
+  if (!item) return null;
+  const d = item.drawer;
+
+  return (
+    <>
+      <div className="pd-backdrop" onClick={onClose} aria-hidden="true" />
+      <div
+        className="pd"
+        role="dialog"
+        aria-modal="true"
+        aria-label={d.title}
+      >
+        <div className="pd-head">
+          <span className="eyebrow">{d.eyebrow}</span>
+          <h3>{d.title}</h3>
+          <button
+            ref={closeRef}
+            type="button"
+            className="pd-close"
+            onClick={onClose}
+            aria-label="Tutup"
+          >
+            <X size={18} strokeWidth={2.2} />
+          </button>
+        </div>
+        <div className="pd-body">
+          <PhotoSlot
+            caption={d.fotoCaption}
+            className="h-[170px]"
+            aria-label={d.fotoCaption}
+          />
+          <dl className="pd-meta">
+            {d.meta.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="pd-note">{d.note}</p>
+          <div className="pd-sec">
+            <h4>{d.listTitle}</h4>
+            <ul className="clean list-none p-0 m-0">
+              {d.list.map((li, i) => (
+                <li key={i} className="pd-row">
+                  {li}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="btn-row">
+            <Button variant="dark" asButton onClick={() => {}}>
+              {d.cta}
+            </Button>
+            <Button variant="line" asButton onClick={() => {}}>
+              {d.cta2}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+
 export default function MahasiswaAlumni() {
+  const [suasanaDetail, setSuasanaDetail] = useState(null)
   const [activePopup, setActivePopup] = useState(null)
 
   const openPopup = (key) => setActivePopup(POPUP_DATA[key] || null)
@@ -576,6 +734,7 @@ export default function MahasiswaAlumni() {
       <Subnav
         items={[
           { id: 'mahasiswa-alumni--layanan', label: 'Layanan Mahasiswa' },
+          { id: 'mahasiswa-alumni--suasana', label: 'Suasana Akademik' },
           { id: 'mahasiswa-alumni--prestasi', label: 'Prestasi' },
           { id: 'mahasiswa-alumni--alumni', label: 'Alumni & Karier' },
         ]}
@@ -629,7 +788,41 @@ export default function MahasiswaAlumni() {
         </div>
       </section>
 
-      {/* === Prestasi === */}
+            {/* === Suasana Akademik === */}
+      <section
+        className="sec"
+        id="mahasiswa-alumni--suasana"
+        data-t="Suasana Akademik"
+      >
+        <div className="wrap">
+          <div className="sec-h">
+            <div>
+              <span className="eyebrow">Kehidupan akademik</span>
+              <h2>Suasana akademik</h2>
+              <p>
+                Kebebasan akademik dan mimbar akademik dijalankan dengan
+                menjunjung integritas.
+              </p>
+            </div>
+          </div>
+          <div className="grid g3">
+            {SUASANA.map((s) => (
+              <Card
+                key={s.title}
+                onClick={() => setSuasanaDetail(s)}
+                style={{ cursor: "pointer" }}
+              >
+                <Pill>{s.pill}</Pill>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+                <span className="more">Selengkapnya →</span>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+{/* === Prestasi === */}
       <section className="sec" id="mahasiswa-alumni--prestasi" data-t="Prestasi">
         <div className="wrap">
           <div className="sec-h">
@@ -766,6 +959,7 @@ export default function MahasiswaAlumni() {
 
       {/* === Detail popup panel samping === */}
       {activePopup && <DetailPopup data={activePopup} onClose={closePopup} />}
+      <SuasanaDrawer item={suasanaDetail} onClose={() => setSuasanaDetail(null)} />
     </div>
   )
 }
